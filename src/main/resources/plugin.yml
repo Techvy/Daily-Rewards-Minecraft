@@ -1,0 +1,22 @@
+name: DailyRewardsPlus
+version: '${project.version}'
+main: com.dailyrewardsplus.DailyRewardsPlus
+api-version: '1.21'
+author: DailyRewardsPlus
+description: Daily rewards & login streak system with GUI, persistence, and clean architecture.
+softdepend: [PlaceholderAPI, Vault]
+
+commands:
+  rewards:
+    description: Open the daily rewards GUI or interact with the rewards system.
+    usage: /rewards [claim|streak|reload]
+    aliases: [dailyrewards, dr]
+    permission: dailyrewards.use
+
+permissions:
+  dailyrewards.use:
+    description: Allows a player to use the daily rewards system.
+    default: true
+  dailyrewards.admin:
+    description: Allows admin actions (bypass cooldown, reload).
+    default: op

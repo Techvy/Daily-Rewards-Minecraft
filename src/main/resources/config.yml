@@ -1,0 +1,120 @@
+# ====================================================================
+# DailyRewardsPlus - Configuration
+# ====================================================================
+
+# Hours between successive claims. Default: 24
+claim-cooldown-hours: 24
+
+# Grace window in hours after the cooldown expires during which a player
+# can still claim WITHOUT losing their streak. Set to 0 to disable.
+# Example: cooldown 24 + grace 24 -> player has 24..48h since last claim.
+streak-grace-hours: 24
+
+# When a player misses a day (claims after the grace window):
+#   true  -> reset streak back to 1
+#   false -> reduce streak by 1 (minimum 1)
+streak-reset-on-miss: true
+
+# Optional cap on how high the streak can grow. 0 = no cap.
+max-streak: 0
+
+# Storage backend: YAML (default). The architecture is ready for SQLITE.
+storage:
+  type: YAML
+
+# Bossbar countdown shown to players while their next reward is on cooldown.
+bossbar:
+  enabled: true
+  color: BLUE          # Valid: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+  style: SOLID         # Valid: SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+  show-when-claimable: true
+
+# ====================================================================
+# Rewards
+# ====================================================================
+# Each numeric key represents a streak day. The plugin will look up the
+# highest matching key <= player's current streak. Define as many tiers
+# as you like. Use "%player%" as a placeholder.
+#
+# Supported sections per tier (all optional):
+#   commands: list of console commands
+#   items:    list of items { material, amount, name?, lore? }
+#   xp:       integer experience points
+#   message:  custom claim message (optional, falls back to messages.claimed)
+# ====================================================================
+rewards:
+  1:
+    items:
+      - material: BREAD
+        amount: 8
+    xp: 5
+  2:
+    items:
+      - material: IRON_INGOT
+        amount: 4
+    xp: 10
+  3:
+    items:
+      - material: GOLD_INGOT
+        amount: 4
+    xp: 15
+  4:
+    items:
+      - material: EMERALD
+        amount: 2
+    xp: 20
+  5:
+    items:
+      - material: DIAMOND
+        amount: 1
+    xp: 30
+  6:
+    items:
+      - material: DIAMOND
+        amount: 2
+    xp: 40
+  7:
+    items:
+      - material: NETHERITE_INGOT
+        amount: 1
+        name: "&6Weekly Milestone Ingot"
+        lore:
+          - "&7Awarded for a 7-day streak"
+    xp: 100
+    message: "&6&lMILESTONE! &eYou hit a 7-day streak and earned a special reward!"
+  14:
+    items:
+      - material: NETHERITE_INGOT
+        amount: 2
+    xp: 200
+  30:
+    items:
+      - material: NETHER_STAR
+        amount: 1
+        name: "&dMonthly Star"
+        lore:
+          - "&730 days. Incredible dedication."
+    xp: 500
+    message: "&d&lMONTHLY MILESTONE! &fYou claimed 30 days in a row."
+
+# Days that should be visually highlighted in the preview GUI.
+milestone-days: [7, 14, 30]
+
+# How many days to show in the preview GUI (1..54 fits in a 6-row chest).
+preview-days: 14
+
+# ====================================================================
+# Messages (supports & color codes)
+# ====================================================================
+messages:
+  prefix: "&8[&bDailyRewards&8] "
+  no-permission: "&cYou do not have permission to do that."
+  player-only: "&cThis command can only be used by players."
+  reloaded: "&aConfiguration reloaded."
+  not-ready: "&eYou must wait &f%time% &eto claim your next reward."
+  claimed: "&aReward claimed! Current streak: &e%streak% &7day(s)."
+  streak-info: "&7Your current streak: &e%streak% &7day(s). Next reward in: &f%time%"
+  streak-reset: "&cYou missed a day. Your streak has been reset."
+  streak-reduced: "&eYou missed a day. Your streak was reduced to &f%streak%&e."
+  invalid-config: "&cInvalid reward entry in config: %entry%"
+  unknown-subcommand: "&cUnknown subcommand. Use /rewards [claim|streak|reload]."
